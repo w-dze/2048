@@ -27,6 +27,41 @@ p, h2 {
     margin-bottom: 20px;
 }
 
+.top-controls {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+}
+
+.instruction-button,
+#close-instructions-button,
+#restart-button {
+    background-color: #8f7a66;
+    border: 0;
+    border-radius: 3px;
+    color: #FFF;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 12px 18px;
+}
+
+.instruction-button {
+    border-radius: 50%;
+    font-size: 22px;
+    height: 44px;
+    line-height: 1;
+    padding: 0;
+    width: 44px;
+}
+
+.instruction-button:hover,
+#close-instructions-button:hover,
+#restart-button:hover {
+    background-color: #776E65;
+}
+
 .grid {
     display: flex;
     flex-wrap: wrap;
@@ -39,6 +74,9 @@ p, h2 {
 }
 
 .grid div {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 82%;
     width: 100px;
     height: 100px;
     margin: 7px;
@@ -101,18 +139,37 @@ p, h2 {
     margin-bottom: 24px;
 }
 
-#restart-button {
-    background-color: #8f7a66;
-    border: 0;
-    border-radius: 3px;
-    color: #FFF;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 12px 22px;
+.instruction-content {
+    width: 380px;
 }
 
-#restart-button:hover {
-    background-color: #776E65;
+.legend-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 18px 0 24px;
+}
+
+.legend-item {
+    align-items: center;
+    background-color: #cdc1b4;
+    border-radius: 6px;
+    display: flex;
+    gap: 10px;
+    padding: 8px;
+}
+
+.legend-image {
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 82%;
+    border-radius: 4px;
+    flex: 0 0 52px;
+    height: 52px;
+}
+
+.legend-number {
+    color: #776E65;
+    font-size: 20px;
+    font-weight: bold;
 }

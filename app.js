@@ -6,8 +6,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalTitle = document.getElementById("modal-title");
   const modalMessage = document.getElementById("modal-message");
   const restartButton = document.getElementById("restart-button");
+  const instructionButton = document.getElementById("instruction-button");
+  const instructionModal = document.getElementById("instruction-modal");
+  const closeInstructionsButton = document.getElementById(
+    "close-instructions-button"
+  );
+  const legendGrid = document.getElementById("legend-grid");
   const width = 4;
   const winningTile = 2048;
+  const tileValues = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048];
   const tileColors = {
     0: "#cdc1b4",
     2: "#eee4da",
@@ -40,6 +47,26 @@ document.addEventListener("DOMContentLoaded", () => {
     addColors();
   }
 
+  function createLegend() {
+    for (let i = 0; i < tileValues.length; i++) {
+      const value = tileValues[i];
+      const item = document.createElement("div");
+      const image = document.createElement("div");
+      const number = document.createElement("span");
+
+      item.classList.add("legend-item");
+      image.classList.add("legend-image");
+      number.classList.add("legend-number");
+      image.style.backgroundColor = tileColors[value];
+      image.style.backgroundImage = `url("pics/${value}.png")`;
+      number.textContent = value;
+
+      item.appendChild(image);
+      item.appendChild(number);
+      legendGrid.appendChild(item);
+    }
+  }
+
   function restartGame() {
     score = 0;
     gameWon = false;
@@ -58,11 +85,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function getValue(square) {
-    return Number(square.textContent) || 0;
+    return Number(square.dataset.value) || 0;
   }
 
   function setValue(square, value) {
-    square.textContent = value === 0 ? "" : value;
+    square.dataset.value = value;
+    square.textContent = "";
+    square.setAttribute("aria-label", value === 0 ? "empty tile" : `${value} tile`);
   }
 
   function getBoard() {
@@ -187,6 +216,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.removeEventListener("keydown", control);
   }
 
+  function showInstructions() {
+    instructionModal.classList.remove("hidden");
+  }
+
+  function hideInstructions() {
+    instructionModal.classList.add("hidden");
+  }
+
   function checkForWin() {
     if (gameWon) {
       return;
@@ -236,12 +273,15 @@ document.addEventListener("DOMContentLoaded", () => {
     for (let i = 0; i < squares.length; i++) {
       const value = getValue(squares[i]);
       squares[i].style.backgroundColor = tileColors[value] || "#3c3a32";
-      squares[i].style.color = value <= 4 ? "#776e65" : "#f9f6f2";
-      squares[i].style.fontSize = value >= 1024 ? "45px" : "60px";
+      squares[i].style.backgroundImage =
+        value === 0 ? "none" : `url("pics/${value}.png")`;
     }
   }
 
   createBoard();
+  createLegend();
+  instructionButton.addEventListener("click", showInstructions);
+  closeInstructionsButton.addEventListener("click", hideInstructions);
   restartButton.addEventListener("click", restartGame);
   document.addEventListener("keydown", control);
 });

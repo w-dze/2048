@@ -11,12 +11,22 @@
     <div class="container">
       <div class="info">
         <h1>2048</h1>
-        <div class="score-container">
-          <p class="score-title">score</p>
-          <h2 id="score">0</h2>
+        <div class="top-controls">
+          <button
+            class="instruction-button"
+            id="instruction-button"
+            type="button"
+            aria-label="Open boba guide"
+          >
+            i
+          </button>
+          <div class="score-container">
+            <p class="score-title">score</p>
+            <h2 id="score">0</h2>
+          </div>
         </div>
       </div>
-      <p id="result">Join the numbers and get to the <b>2048</b> tile!</p>
+      <p id="result">Merge the ingredients and build the perfect <b>boba tea</b>!</p>
       <div class="grid"></div>
     </div>
     <div class="modal hidden" id="game-modal">
@@ -24,6 +34,13 @@
         <h2 id="modal-title"></h2>
         <p id="modal-message"></p>
         <button id="restart-button" type="button">Restart</button>
+      </div>
+    </div>
+    <div class="modal hidden" id="instruction-modal">
+      <div class="modal-content instruction-content">
+        <h2>Boba Guide</h2>
+        <div class="legend-grid" id="legend-grid"></div>
+        <button id="close-instructions-button" type="button">Close</button>
       </div>
     </div>
   </body>
