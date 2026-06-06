@@ -1,6 +1,7 @@
 # 2048 Boba Version
 
 This is a boba-themed version of the classic 2048 game.
+You can access it here https://2048-boba-ver.netlify.app/ 
 
 Instead of plain number tiles, each tile is represented by a boba tea image because I really like boba. The goal is still the same: merge matching tiles until you reach the 2048 tile.
 
